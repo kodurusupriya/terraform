@@ -23,7 +23,7 @@ resource "aws_security_group" "allow_tls" {
 
 #here ingress is going to be special variable
    dynamic "ingress" {
-    for_each = var.ingress_rules
+    for_each = toset(var.ingress_rules)
     content{
     from_port        = ingress.value.port
     to_port          = ingress.value.port
